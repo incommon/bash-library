@@ -25,16 +25,16 @@ display_help () {
 	This script retrieves and caches HTTP resources on disk. 
 	A previously cached resource is retrieved via HTTP Conditional 
 	GET [RFC 7232]. If the web server responds with HTTP 200 OK,
-	the resource is cached and written to stdout. OTOH, if the web 
-	server responds with 304 Not Modified, the cache is refreshed
-	but no output.
+	the resource is cached and written to stdout. If the web 
+	server responds with 304 Not Modified, the cached resource 
+	is output instead.
 	
 	Usage: ${0##*/} [-hv] [-F | -C] URL
 	
 	This script takes a single command-line argument. The URL 
-	argument is the absolute URL of an HTTP resource. By default, 
-	the script requests the resource at the given URL using the 
-	curl command-line tool.
+	argument is the absolute URL of an HTTP resource. The script 
+	requests the resource at the given URL using the curl 
+	command-line tool.
 	
 	This script requires two environment variables. CACHE_DIR is
 	the absolute path to the cache directory (which may or may not
@@ -42,7 +42,7 @@ display_help () {
 	helper scripts.
 
 	Options:
-	   -h      Display this message
+	   -h      Display this help message
 	   -v      Write verbose messages to stdout
 	   -F      Enables "Force Output Mode"
 	   -C      Enables "Cache Only Mode"
@@ -50,11 +50,14 @@ display_help () {
 	Option -h is mutually exclusive of all other options.
 	
 	The default behavior of the script may be modified by using 
-	option -F or -C, which are mutually exclusive. Force Output Mode 
-	outputs the response body even if the server response is 304. 
-	Cache Only Mode bypasses the GET request altogether and goes 
-	directly to cache. If the resource resides in cache, it is 
-	output on stdout, otherwise an error is thrown.
+	option -F or -C, which are mutually exclusive. Force Output 
+	Mode (option -F) forces the return of a fresh resource. The 
+	resource is output on stdout if and only if the server 
+	responds with 200. If the response is 304, an error is thrown.
+	 
+	Cache Only Mode (option -C) bypasses the GET request altogether 
+	and goes directly to cache. If the resource resides in cache, 
+	it is output on stdout, otherwise an error is thrown.
 	
 	LIBRARY
 	
@@ -66,9 +69,10 @@ display_help () {
 
 	EXAMPLES
 	
-	  ${0##*/} URL      # Retrieve the resource using HTTP conditional GET
-	  ${0##*/} -F URL   # Enable Force Output Mode
-	  ${0##*/} -C URL   # Enable Cache Only Mode
+	  url=http://md.incommon.org/InCommon/InCommon-metadata.xml
+	  ${0##*/} \$url      # Retrieve the resource using HTTP conditional GET
+	  ${0##*/} -F \$url   # Enable Force Output Mode
+	  ${0##*/} -C \$url   # Enable Cache Only Mode
 HELP_MSG
 }
 
@@ -81,8 +85,7 @@ script_name=${0##*/}  # equivalent to basename $0
 # library filenames (always list command_paths first)
 LIB_FILENAMES="command_paths.sh
 compatible_mktemp.sh
-http_tools.sh
-conditional_get.sh"
+http_tools.sh"
 
 #######################################################################
 # Process command-line options and arguments
@@ -182,34 +185,46 @@ for lib_filename in $LIB_FILENAMES; do
 	fi
 done
 
-# create a temporary directory
-tmp_dir=$( make_temp_file -d )
-if [ ! -d "$tmp_dir" ] ; then
-	printf "ERROR: $script_name unable to create temporary dir\n" >&2
-	exit 2
+# determine temporary directory
+if [ -n "$TMPDIR" ] && [ -d "$TMPDIR" ]; then
+	# use system temporary directory (remove trailing slash)
+	TMP_DIR="${TMPDIR%%/}/${script_name%%.*}"
+	$verbose_mode && printf "$script_name using temp dir: %s\n" "$TMP_DIR"
+else
+	# create temporary directory
+	tmp_dir="$( make_temp_file -d )"
+	if [ ! -d "$tmp_dir" ] ; then
+		printf "ERROR: $script_name unable to create temporary dir\n" >&2
+		exit 2
+	fi
+	# use temporary directory (remove trailing slash)
+	TMP_DIR="${tmp_dir%%/}/${script_name%%.*}"
+	$verbose_mode && printf "$script_name creating temp dir: %s\n" "$TMP_DIR"
 fi
-$verbose_mode && printf "$script_name creating temp dir: %s\n" "$tmp_dir"
+if [ ! -d "$TMP_DIR" ]; then
+	/bin/mkdir "$TMP_DIR"
+	exit_status=$?
+	if [ $exit_status -ne 0 ]; then
+		echo "ERROR: $script_name failed to create dir: $TMP_DIR" >&2
+		exit $exit_status
+	fi
+fi
+
+# temporary file
+tmp_file="${TMP_DIR}/http_resource_$$.xml"
 
 #######################################################################
 # Main processing
 #######################################################################
 
-# invoke the function
-response_body=$( 
-	conditional_get $local_opts -d "$CACHE_DIR" -t "$tmp_dir" "$location"
-)
+# get the resource
+conditional_get $local_opts -d "$CACHE_DIR" -t "$TMP_DIR" "$location" > "$tmp_file"
 exit_code=$?
 if [ $exit_code -ne 0 ]; then
-	echo "ERROR: ${script_name} failed to get resource: $location" >&2
+	echo "ERROR: $script_name failed to get resource: $location" >&2
+	printf "See output log: %s\n" "$TMP_DIR/$conditional_get_log" >&2
 	exit $exit_code
 fi
 
-if $verbose_mode; then
-	/bin/cat "$tmp_dir/conditional_get_log"
-else
-	if [ -n "$response_body" ]; then
-		echo "$response_body"
-	fi
-fi
-
+/bin/cat "$tmp_file"
 exit 0

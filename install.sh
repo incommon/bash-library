@@ -108,7 +108,6 @@ done <<SOURCES
 $script_bin/lib/command_paths.sh
 $script_bin/lib/compatible_date.sh
 $script_bin/lib/compatible_mktemp.sh
-$script_bin/lib/conditional_get.sh
 $script_bin/lib/http_tools.sh
 $script_bin/lib/md_tools.sh
 $script_bin/lib/extract_entity.xsl

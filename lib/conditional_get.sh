@@ -23,10 +23,11 @@ fi
 
 #######################################################################
 #
-# Request a resource using HTTP Conditional GET [RFC 7232] if possible.
-# If the server responds with 200, cache the resource and return the 
-# response body. If the server responds with 304, cache the resource
-# but return nothing.
+# Given a web resource and a cache, if the resource is cached, request 
+# the resource using HTTP Conditional GET [RFC 7232], otherwise issue
+# an ordinary GET request. In either case, if the server responds with 
+# 200, cache the resource and return the response body. If the server 
+# responds with 304, return the cached resource instead.
 #
 # Usage: conditional_get [-v] [-F | -C] -d CACHE_DIR -t TMP_DIR HTTP_LOCATION
 #
@@ -36,10 +37,19 @@ fi
 #
 # Options:
 #   -v   verbose mode
-#   -F   force output the HTTP response body even if 304 response
-#   -C   check the cache only (do not request the resource)
+#   -F   force the return of a fresh resource
+#   -C   check the cache only
 #   -d   the cache directory (REQUIRED)
 #   -t   a temporary directory (REQUIRED)
+#
+# Use option -F or -C to alter the default behavior of the function.
+#
+# Option -F forces the return of a fresh resource, that is, if the
+# server responds with 304, an error occurs and the function returns
+# with a nonzero return code.
+#
+# Option -C causes the function to go directly to cache. No GET request
+# is issued. This option is useful in offline mode.
 #
 # The output of the curl command-line tool is stored in the following 
 # temporary files:
@@ -58,7 +68,7 @@ fi
 # TODO:
 #   - follow redirects?
 #
-# This script is compatible with Mac OS and GNU/Linux.
+# This script is compatible with both Mac OS and GNU/Linux.
 #######################################################################
 
 conditional_get () {
@@ -68,7 +78,7 @@ conditional_get () {
 		return 2
 	fi
 	
-	local script_version="0.5"
+	local script_version="0.6"
 	local user_agent_string="HTTP Conditional GET client $script_version"
 	
 	local hash
@@ -367,9 +377,11 @@ conditional_get () {
 	#
 	#######################################################################
 
-	if [ "$response_code" = "200" ] || $force_output_mode; then
-		/bin/cat "${cached_content_file}"
+	if $force_output_mode && [ "$response_code" = "304" ]; then
+		echo "ERROR: $FUNCNAME failed to get fresh resource: $location" >&2
+		return 1
 	fi
 	
+	/bin/cat "${cached_content_file}"
 	return 0
 }
