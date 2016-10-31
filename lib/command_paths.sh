@@ -50,6 +50,7 @@ _FIND=/usr/bin/find
 _HEAD=/usr/bin/head
 _LS=/bin/ls
 _MKDIR=/bin/mkdir
+_MV=/bin/mv
 _OPENSSL=/usr/bin/openssl
 _PRINTF=/usr/bin/printf  # also a bash builtin
 _RM=/bin/rm
