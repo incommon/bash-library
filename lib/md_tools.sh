@@ -30,8 +30,8 @@ fi
 #######################################################################
 getEntityFromFile () {
 
-	if ! $COMMAND_PATHS; then
-		echo "ERROR: global command paths not found" >&2
+	if [ "$COMMAND_PATHS" != true ]; then
+		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
 	
@@ -115,8 +115,8 @@ getEntityFromFile () {
 #######################################################################
 getEntityFromServer () {
 
-	if ! $COMMAND_PATHS; then
-		echo "ERROR: global command paths not found" >&2
+	if [ "$COMMAND_PATHS" != true ]; then
+		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
 	

@@ -88,7 +88,7 @@ fi
 
 conditional_get () {
 
-	if ! $COMMAND_PATHS; then
+	if [ "$COMMAND_PATHS" != true ]; then
 		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
@@ -418,8 +418,8 @@ conditional_get () {
 
 get_response_code () {
 
-	if ! $COMMAND_PATHS; then
-		echo "ERROR: global command paths not found" >&2
+	if [ "$COMMAND_PATHS" != true ]; then
+		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
 	
@@ -460,8 +460,8 @@ get_response_code () {
 
 get_header_value () {
 
-	if ! $COMMAND_PATHS; then
-		echo "ERROR: global command paths not found" >&2
+	if [ "$COMMAND_PATHS" != true ]; then
+		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
 	
