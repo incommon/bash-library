@@ -37,6 +37,7 @@ export COMMAND_PATHS=true
 #######################################################################
 
 # commands with compatible paths
+_BASE64=/usr/bin/base64
 _BC=/usr/bin/bc
 _CAT=/bin/cat
 _CMP=/usr/bin/cmp
