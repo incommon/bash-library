@@ -93,6 +93,7 @@ while read script_file; do
 	fi
 done <<SCRIPTS
 $script_bin/bin/cget.sh
+$script_bin/bin/probe_saml_idp.sh
 SCRIPTS
 
 # initialize lib dir
@@ -108,9 +109,10 @@ done <<SOURCES
 $script_bin/lib/command_paths.sh
 $script_bin/lib/compatible_date.sh
 $script_bin/lib/compatible_mktemp.sh
+$script_bin/lib/extract_entity.xsl
 $script_bin/lib/http_tools.sh
 $script_bin/lib/md_tools.sh
-$script_bin/lib/extract_entity.xsl
+$script_bin/lib/saml_tools.sh
 SOURCES
 
 $verbose_mode && echo "$script_name: installation complete"
