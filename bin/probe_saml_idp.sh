@@ -380,8 +380,10 @@ for http_binding in $http_bindings; do
 	fi
 
 	# probe the endpoint
-	output=$( probe_saml2_idp_endpoint -v \
+	output=$( probe_saml2_idp_endpoint \
 		-t $connect_timeout -m $max_time -r $max_redirs \
+		-V "$tmp_subdir/curl_trace.txt" \
+		-o "$tmp_subdir/idp_http_response.html" \
 		-T "$tmp_subdir" \
 		$location $binding "$saml_message"
 	)
