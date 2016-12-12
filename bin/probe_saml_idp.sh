@@ -121,7 +121,7 @@ config_file_default="${script_bin}/.config"
 #######################################################################
 
 help_mode=false; quiet_mode=false; verbose_mode=false
-probe_saml1=false  # TODO: implement -1 option
+saml1_disabled=true  # TODO: implement -1 option
 local_opts=; connect_timeout=; max_time=; max_redirs=
 curl_opts=
 while getopts ":hqvt:m:r:" opt; do
@@ -302,20 +302,17 @@ if [ -z "$SAML2_SP_ACS_BINDING" ]; then
 	echo "ERROR: $script_name requires config param SAML2_SP_ACS_BINDING" >&2
 	exit 2
 fi
-
-if $probe_saml1; then
-	if [ -z "$SAML1_SP_ENTITY_ID" ]; then
-		echo "ERROR: $script_name requires config param SAML1_SP_ENTITY_ID" >&2
-		exit 2
-	fi
-	if [ -z "$SAML1_SP_ACS_URL" ]; then
-		echo "ERROR: $script_name requires config param SAML1_SP_ACS_URL" >&2
-		exit 2
-	fi
-	if [ -z "$SAML1_SP_ACS_BINDING" ]; then
-		echo "ERROR: $script_name requires config param SAML1_SP_ACS_BINDING" >&2
-		exit 2
-	fi
+if [ -z "$SAML1_SP_ENTITY_ID" ]; then
+	echo "ERROR: $script_name requires config param SAML1_SP_ENTITY_ID" >&2
+	exit 2
+fi
+if [ -z "$SAML1_SP_ACS_URL" ]; then
+	echo "ERROR: $script_name requires config param SAML1_SP_ACS_URL" >&2
+	exit 2
+fi
+if [ -z "$SAML1_SP_ACS_BINDING" ]; then
+	echo "ERROR: $script_name requires config param SAML1_SP_ACS_BINDING" >&2
+	exit 2
 fi
 
 #####################################################################
@@ -345,7 +342,7 @@ endpoints=$( echo "$entityDescriptor" \
 http_bindings="Redirect POST POST-SimpleSign"
 for http_binding in $http_bindings; do
 
-	# compute the endpoint
+	# compute the SAML2 SSO endpoint
 	endpoint=$( echo "$endpoints" \
 		| $_GREP -F -m 1 ' Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-'$http_binding'"'
 	)
@@ -369,7 +366,7 @@ for http_binding in $http_bindings; do
 	fi
 
 	# create temporary subdirectory if necessary
-	tmp_subdir="$tmp_dir/$http_binding"
+	tmp_subdir="$tmp_dir/${http_binding}_SSO"
 	if [ ! -d "$tmp_subdir" ]; then
 		/bin/mkdir "$tmp_subdir"
 		exit_status=$?
@@ -396,3 +393,52 @@ for http_binding in $http_bindings; do
 	echo "$output $entityID $registrarID"
 	
 done
+
+$saml1_disabled && exit 0
+
+# compute the Shibboleth SSO endpoint
+endpoint=$( echo "$endpoints" \
+	| $_GREP -F -m 1 ' Binding="urn:mace:shibboleth:1.0:profiles:AuthnRequest"'
+)
+if [ -z "$endpoint" ]; then
+	$verbose_mode && echo "$script_name: Shibboleth SSO endpoint not found"
+	exit 0
+fi
+
+# compute the endpoint location and binding
+location=$( echo "$endpoint" \
+	| $_SED -e 's/^.* Location="\([^"]*\)".*$/\1/'
+)
+binding=$( echo "$endpoint" \
+	| $_SED -e 's/^.* Binding="\([^"]*\)".*$/\1/'
+)
+$verbose_mode && printf "$script_name probing endpoint with Location=\"%s\" and Binding=\"%s\"\n" "$location" "$binding"
+
+# create temporary subdirectory if necessary
+tmp_subdir="$tmp_dir/Shibboleth_SSO"
+if [ ! -d "$tmp_subdir" ]; then
+	/bin/mkdir "$tmp_subdir"
+	exit_status=$?
+	if [ $exit_status -ne 0 ]; then
+		echo "ERROR: $script_name failed to create tmp dir ($exit_status) $tmp_subdir" >&2
+		exit 2
+	fi
+fi
+
+# probe the endpoint
+output=$( probe_shibboleth_sso_endpoint \
+	-t $connect_timeout -m $max_time -r $max_redirs \
+	-V "$tmp_subdir/curl_trace.txt" \
+	-o "$tmp_subdir/idp_http_response.html" \
+	-T "$tmp_subdir" \
+	$location $binding
+)
+exit_status=$?
+if [ "$exit_status" -ne 0 ]; then
+	echo "ERROR: $script_name: probe_saml2_idp_endpoint failed ($exit_status)" >&2
+	exit 3
+fi
+
+echo "$output $entityID $registrarID"
+
+exit 0
