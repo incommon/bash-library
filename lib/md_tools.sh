@@ -107,7 +107,7 @@ getEntityFromFile () {
 #######################################################################
 # Get entity metadata from a Metadata Query Server.
 #
-# Usage: getEntityFromServer -d TMP_DIR -u MDQ_BASE_URL ID
+# Usage: getEntityFromServer -T TMP_DIR -u MDQ_BASE_URL ID
 #
 # A temporary file containing the HTTP response is created in TMP_DIR.
 #
@@ -134,9 +134,9 @@ getEntityFromServer () {
 	local opt
 	local OPTARG
 	local OPTIND
-	while getopts ":d:u:" opt; do
+	while getopts ":T:u:" opt; do
 		case $opt in
-			d)
+			T)
 				tmp_dir="$OPTARG"
 				;;
 			u)
