@@ -223,7 +223,7 @@ tmp_file="${TMP_DIR}/http_resource_$$.xml"
 # in library file http_tools.sh.
 #
 $verbose_mode && printf "$script_name requesting resource: %s\n" "$location"
-conditional_get $local_opts -d "$CACHE_DIR" -t "$TMP_DIR" "$location" > "$tmp_file"
+conditional_get $local_opts -d "$CACHE_DIR" -T "$TMP_DIR" "$location" > "$tmp_file"
 exit_code=$?
 if [ $exit_code -ne 0 ]; then
 	if [ $exit_code -gt 1 ]; then
