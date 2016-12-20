@@ -93,7 +93,6 @@ while read script_file; do
 	fi
 done <<SCRIPTS
 $script_bin/bin/cget.sh
-$script_bin/bin/probe_saml_idp.sh
 SCRIPTS
 
 # initialize lib dir
