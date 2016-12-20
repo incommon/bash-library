@@ -25,12 +25,12 @@ A given target directory will be created if one doesn't already exist. In any ca
 ```Shell
 $ ls -1 $BIN_DIR
 cget.sh
-probe_saml_idp.sh
 
 $ ls -1 $LIB_DIR 
 command_paths.sh
 compatible_date.sh
 compatible_mktemp.sh
+config_tools.sh
 extract_entity.xsl
 http_tools.sh
 md_tools.sh
@@ -107,15 +107,6 @@ See the inline help file for details:
 
 ```Shell
 $ $BIN_DIR/cget.sh -h
-```
-
-### ``probe_saml_idp.sh``
-
-```Shell
-$ id=https://idp.incommonfederation.org/idp/shibboleth
-$ $BIN_DIR/probe_saml_idp.sh $id
-0 redirects:2;response:200;dns:0.000;tcp:0.031;ssl:0.077;total:1.388 https://idp.incommonfederation.org/idp/profile/SAML2/Redirect/SSO urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect https://idp.incommonfederation.org/idp/shibboleth https://incommon.org
-0 redirects:2;response:200;dns:0.000;tcp:0.069;ssl:0.125;total:0.807 https://idp.incommonfederation.org/idp/profile/SAML2/POST/SSO urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST https://idp.incommonfederation.org/idp/shibboleth https://incommon.org
 ```
 
 ## Compatibility
