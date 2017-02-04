@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #######################################################################
-# Copyright 2013--2016 Internet2
+# Copyright 2013--2017 Internet2
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -15,11 +15,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #######################################################################
-
-# has this file already been sourced?
-if [ "$(type -t make_temp_file)" = function ]; then 
-	return 0 
-fi
 
 #######################################################################
 # A simple compatibility wrapper around the mktemp command.
