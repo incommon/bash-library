@@ -31,6 +31,9 @@ command_paths.sh
 compatible_date.sh
 compatible_mktemp.sh
 config_tools.sh
+entity_endpoints_txt.xsl
+entity_identifiers_txt.xsl
+entity_idp_names_txt.xsl
 extract_entity.xsl
 http_tools.sh
 md_tools.sh
