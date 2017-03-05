@@ -109,6 +109,9 @@ $script_bin/lib/command_paths.sh
 $script_bin/lib/compatible_date.sh
 $script_bin/lib/compatible_mktemp.sh
 $script_bin/lib/config_tools.sh
+$script_bin/lib/entity_endpoints_txt.xsl
+$script_bin/lib/entity_identifiers_txt.xsl
+$script_bin/lib/entity_idp_names_txt.xsl
 $script_bin/lib/extract_entity.xsl
 $script_bin/lib/http_tools.sh
 $script_bin/lib/md_tools.sh
