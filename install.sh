@@ -105,9 +105,7 @@ while read source_file; do
 		exit $exit_status
 	fi
 done <<SOURCES
-$script_bin/lib/command_paths.sh
 $script_bin/lib/compatible_date.sh
-$script_bin/lib/compatible_mktemp.sh
 $script_bin/lib/config_tools.sh
 $script_bin/lib/core_lib.sh
 $script_bin/lib/entity_endpoints_txt.xsl
