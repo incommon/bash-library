@@ -25,7 +25,7 @@
 #######################################################################
 getEntityFromFile () {
 
-	if [ "$COMMAND_PATHS" != true ]; then
+	if [ "$_COMPATIBILITY_MODE" != true ]; then
 		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
@@ -121,7 +121,7 @@ getEntityFromFile () {
 #######################################################################
 getEntityFromServer () {
 
-	if [ "$COMMAND_PATHS" != true ]; then
+	if [ "$_COMPATIBILITY_MODE" != true ]; then
 		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
@@ -298,7 +298,7 @@ construct_mdq_url () {
 #######################################################################
 extractIdentifiers () {
 
-	if [ "$COMMAND_PATHS" != true ]; then
+	if [ "$_COMPATIBILITY_MODE" != true ]; then
 		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
@@ -428,7 +428,7 @@ extractIdentifiers () {
 #######################################################################
 extractIdPNames () {
 
-	if [ "$COMMAND_PATHS" != true ]; then
+	if [ "$_COMPATIBILITY_MODE" != true ]; then
 		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
@@ -551,7 +551,7 @@ extractIdPNames () {
 #######################################################################
 listEndpoints () {
 
-	if [ "$COMMAND_PATHS" != true ]; then
+	if [ "$_COMPATIBILITY_MODE" != true ]; then
 		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
@@ -654,7 +654,7 @@ listEndpoints () {
 #######################################################################
 filterEndpoints () {
 
-	if [ "$COMMAND_PATHS" != true ]; then
+	if [ "$_COMPATIBILITY_MODE" != true ]; then
 		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
@@ -726,7 +726,7 @@ filterEndpoints () {
 #######################################################################
 listEndpointLocations () {
 
-	if [ "$COMMAND_PATHS" != true ]; then
+	if [ "$_COMPATIBILITY_MODE" != true ]; then
 		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi

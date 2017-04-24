@@ -814,7 +814,7 @@ probe_shibboleth_sso_endpoint () {
 deflate () {
 
 	# external dependency
-	if [ "$COMMAND_PATHS" != true ]; then
+	if [ "$_COMPATIBILITY_MODE" != true ]; then
 		echo "ERROR: $FUNCNAME: global command paths not found" >&2
 		return 2
 	fi
