@@ -27,10 +27,9 @@ $ ls -1 $BIN_DIR
 cget.sh
 
 $ ls -1 $LIB_DIR 
-command_paths.sh
 compatible_date.sh
-compatible_mktemp.sh
 config_tools.sh
+core_lib.sh
 entity_endpoints_txt.xsl
 entity_identifiers_txt.xsl
 entity_idp_names_txt.xsl
