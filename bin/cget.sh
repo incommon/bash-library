@@ -216,7 +216,7 @@ if [ $status_code -ne 0 ]; then
 	echo "ERROR: $script_name failed to create tmp dir ($status_code) $tmp_dir" >&2
 	exit 2
 fi
-$verbose_mode && print_log_message "$script_name creating temp dir: $tmp_dir" "$log_file"
+$verbose_mode && print_log_message -D "$script_name creating temp dir: $tmp_dir" "$log_file"
 
 # temporary file
 tmp_file="${tmp_dir}/http_resource_$$"
