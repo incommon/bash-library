@@ -247,7 +247,7 @@ conditional_get () {
 		
 		# quiet failure mode
 		if $cache_only_mode; then
-			print_log_message "$FUNCNAME: ERROR: resource not cached: $location" "$log_file"
+			print_log_message -E "$FUNCNAME: resource not cached: $location" "$log_file"
 			return 1
 		fi
 		
@@ -403,7 +403,7 @@ conditional_get () {
 	elif [ "$response_code" = "304" ]; then
 		# quiet failure mode
 		if $force_output_mode; then
-			print_log_message "$FUNCNAME: ERROR: resource not modified: $location" "$log_file"
+			print_log_message -E "$FUNCNAME: resource not modified: $location" "$log_file"
 			return 1
 		fi
 		
