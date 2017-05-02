@@ -49,13 +49,21 @@ First let's configure logging. For convenience, we will log directly to the term
 
 ```Shell
 $ export LOG_FILE=/dev/tty
-```
-
-The system defaults to INFO logging, which corresponds to `LOG_LEVEL=3`. We make that explicit as follows:
-
-```Shell
 $ export LOG_LEVEL=3
 ```
+
+Various log levels are supported:
+
+| | `LOG_LEVEL` |
+| --- | :---: |
+| TRACE | 5 |
+| DEBUG | 4 |
+| INFO  | 3 |
+| WARN  | 2 |
+| ERROR | 1 |
+| FATAL | 0 |
+
+The default logging level is INFO.
 
 Next we define a couple of HTTP resources and a cache:
 
