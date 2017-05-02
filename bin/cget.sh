@@ -157,22 +157,18 @@ if [ -z "$LOG_LEVEL" ]; then
 	LOG_LEVEL=3
 fi
 
-help_mode=false; verbose_mode=false; quiet_mode=false; local_opts=
+help_mode=false; local_opts=
 while getopts ":hvqFC" opt; do
 	case $opt in
 		h)
 			help_mode=true
 			;;
 		v)
-			verbose_mode=true
-			quiet_mode=false
 			LOG_LEVEL=4
 			local_opts="$local_opts -$opt"
 			;;
 		q)
-			verbose_mode=false
-			quiet_mode=true
-			LOG_LEVEL=1
+			LOG_LEVEL=2
 			;;
 		F)
 			local_opts="$local_opts -$opt"
