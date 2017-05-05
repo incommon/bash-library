@@ -16,7 +16,12 @@
 # limitations under the License.
 #######################################################################
 
-_COMPATIBILITY_MODE=true
+# this script need only be sourced once
+if [ "$_COMPATIBILITY_MODE" = true ]; then
+	return
+else
+	_COMPATIBILITY_MODE=true
+fi
 
 #######################################################################
 # Specify the absolute path to each shell command file.
