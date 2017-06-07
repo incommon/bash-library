@@ -93,6 +93,7 @@ while read script_file; do
 	fi
 done <<SCRIPTS
 $script_bin/bin/cget.sh
+$script_bin/bin/compute_vital_statistics.sh
 SCRIPTS
 
 # initialize lib dir
