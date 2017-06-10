@@ -95,6 +95,7 @@ done <<SCRIPTS
 $script_bin/bin/cget.sh
 $script_bin/bin/compute_vital_statistics.sh
 $script_bin/bin/request_http_resource.sh
+$script_bin/bin/test_compressed_resources.sh
 SCRIPTS
 
 # initialize lib dir
