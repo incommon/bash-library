@@ -25,11 +25,15 @@ A given target directory will be created if one doesn't already exist. In any ca
 ```Shell
 $ ls -1 $BIN_DIR
 cget.sh
+compute_md_vital_stats.sh
+request_http_resources.sh
+test_compressed_resources.sh
 
 $ ls -1 $LIB_DIR 
 compatible_date.sh
 config_tools.sh
 core_lib.sh
+entities_timestamps_txt.xsl
 entity_endpoints_txt.xsl
 entity_identifiers_txt.xsl
 entity_idp_names_txt.xsl
