@@ -274,7 +274,7 @@ append_json_object () {
 	local response_code=$( escape_special_json_chars "$response_code" )
 	local response_date=$( escape_special_json_chars "$response_date" )
 	local last_modified=$( escape_special_json_chars "$last_modified" )
-	local e_tag=$( escape_special_json_chars "$e_tag" )
+	local etag=$( escape_special_json_chars "$etag" )
 	local content_length=$( escape_special_json_chars "$content_length" )
 	local content_type=$( escape_special_json_chars "$content_type" )
 
@@ -289,11 +289,26 @@ append_json_object () {
 	    "ResponseCode": "$response_code",
 	    "Date": "$response_date",
 	    "LastModified": "$last_modified",
-	    "ETag": "$e_tag",
+	    "ETag": "$etag",
 	    "ContentLength": "$content_length",
 	    "ContentType": "$content_type"
 	  }
 JSON_OBJECT
+}
+
+init_global_vars () {
+	
+	# success by default
+	success=true
+	message="Resource request successful"
+	
+	location=
+	ResponseCode=
+	Date=
+	LastModified=
+	ETag=
+	ContentLength=
+	ContentType=
 }
 
 get_response () {
@@ -313,8 +328,6 @@ get_response () {
 		return 3
 	fi
 	
-	# success
-	message="Resource request successful"
 	return 0
 }
 
@@ -348,7 +361,7 @@ parse_response () {
 
 	# get the ETag response header
 	header_name=ETag
-	e_tag=$( get_header_value $header_file $header_name )
+	etag=$( get_header_value $header_file $header_name )
 	status_code=$?
 	if [ $status_code -ne 0 ]; then
 		print_log_message -E "$script_name: get_header_value failed ($status_code) to parse response header: $header_name"
@@ -380,8 +393,7 @@ print_output_file () {
 
 	while true; do
 	
-		success=true
-		
+		init_global_vars
 		get_response "$1"
 		status_code=$?
 		if [ $status_code -eq 0 ]; then
