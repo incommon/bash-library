@@ -117,6 +117,7 @@ $script_bin/lib/entity_identifiers_txt.xsl
 $script_bin/lib/entity_idp_names_txt.xsl
 $script_bin/lib/extract_entity.xsl
 $script_bin/lib/http_tools.sh
+$script_bin/lib/json_tools.sh
 $script_bin/lib/md_tools.sh
 $script_bin/lib/saml_tools.sh
 SOURCES
